@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Lab Maya — Ragam Gejala Sosial | SMA Negeri 1 Sukasada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --ink:#10152A;
+  --panel:#1B2340;
+  --panel-light:#242D52;
+  --panel-lighter:#2E3866;
+  --line:#38427A;
+  --amber:#F2A93B;
+  --teal:#4FB6A8;
+  --green:#7FBF6B;
+  --coral:#E8615D;
+  --cloud:#EDEFF5;
+  --muted:#8A93B8;
+  --font-display:'Sora',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+
+*{box-sizing:border-box;}
+html,body{
+  margin:0;padding:0;width:100%;height:100%;overflow:hidden;
+  background:#05070F;
+  font-family:var(--font-body);
+  color:var(--cloud);
+}
+
+.viewport{
+  width:100vw;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+#stage{
+  width:1280px;height:720px;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(79,182,168,0.14), transparent 45%),
+    radial-gradient(circle at 10% 95%, rgba(242,169,59,0.12), transparent 45%),
+    var(--ink);
+  border-radius:14px;
+  box-shadow:0 30px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  position:relative;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  flex-shrink:0;
+  transform-origin:center center;
+}
+
+/* ============ HEADER ============ */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 26px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,0.02);
+  flex-shrink:0;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.crest{
+  width:44px;height:44px;border-radius:50%;
+  background:conic-gradient(from 210deg, var(--amber), var(--teal), var(--green), var(--coral), var(--amber));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--ink);
+  flex-shrink:0;
+}
+.crest span{background:var(--ink);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cloud);}
+.brand-text .eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+.brand-text h1{font-family:var(--font-display);font-size:18px;margin:2px 0 0;font-weight:700;letter-spacing:.2px;}
+.brand-text h1 em{font-style:normal;color:var(--amber);}
+
+.identity{
+  display:flex;align-items:center;gap:10px;
+}
+.id-field{display:flex;flex-direction:column;gap:3px;}
+.id-field label{font-family:var(--font-mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.id-field input{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:6px 10px;
+  color:var(--cloud);
+  font-family:var(--font-body);
+  font-size:12.5px;
+  width:118px;
+  outline:none;
+  transition:border-color .15s;
+}
+.id-field input#absen{width:56px;}
+.id-field input:focus{border-color:var(--amber);}
+.fase-badge{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  background:var(--panel-light);border:1px solid var(--line);
+  color:var(--teal);padding:7px 12px;border-radius:8px;letter-spacing:.05em;
+}
+.icon-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:var(--panel-light);border:1px solid var(--line);
+  color:var(--cloud);cursor:pointer;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s, transform .1s;
+}
+.icon-btn:hover{background:var(--panel-lighter);}
+.icon-btn:active{transform:scale(.92);}
+
+/* ============ TAB NAV + TOOLBAR ============ */
+.navrow{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+  background:rgba(255,255,255,0.015);
+}
+.tabs{display:flex;gap:4px;}
+.tab-btn{
+  position:relative;
+  background:none;border:none;
+  color:var(--muted);
+  font-family:var(--font-display);font-weight:600;font-size:13.5px;
+  padding:14px 18px 12px;
+  cursor:pointer;
+  border-bottom:2.5px solid transparent;
+  transition:color .15s, border-color .15s;
+}
+.tab-btn:hover{color:var(--cloud);}
+.tab-btn.active{color:var(--amber);border-color:var(--amber);}
+.tab-btn .dot{
+  display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:currentColor;margin-right:8px;opacity:.7;
+}
+.toolbar{display:flex;gap:8px;}
+.tbtn{
+  font-family:var(--font-body);font-weight:600;font-size:12.5px;
+  border-radius:8px;padding:8px 14px;cursor:pointer;
+  border:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;
+  transition:transform .1s, filter .15s;
+}
+.tbtn:active{transform:scale(.95);}
+.tbtn.reset{background:rgba(232,97,93,0.12);color:var(--coral);border-color:rgba(232,97,93,0.4);}
+.tbtn.reset:hover{filter:brightness(1.2);}
+.tbtn.download{background:linear-gradient(135deg,var(--amber),#e0923f);color:#251705;border-color:transparent;}
+.tbtn.download:hover{filter:brightness(1.08);}
+
+/* ============ MAIN ============ */
+main{flex:1;min-height:0;position:relative;}
+.panel{
+  position:absolute;inset:0;
+  padding:20px 30px 22px;
+  display:none;
+  flex-direction:column;
+  gap:14px;
+  overflow-y:auto;
+  animation:fadein .25s ease;
+}
+.panel.active{display:flex;}
+@keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.panel::-webkit-scrollbar{width:7px;}
+.panel::-webkit-scrollbar-thumb{background:var(--panel-lighter);border-radius:10px;}
+.panel::-webkit-scrollbar-track{background:transparent;}
+
+h2.section-title{
+  font-family:var(--font-display);font-size:19px;margin:0;font-weight:700;
+  display:flex;align-items:center;gap:10px;
+}
+h2.section-title .tag{
+  font-family:var(--font-mono);font-size:10px;color:var(--ink);
+  background:var(--teal);padding:3px 8px;border-radius:5px;letter-spacing:.06em;
+}
+p.lead{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:900px;}
+
+/* ---- TEORI ---- */
+.def-box{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;font-size:13px;line-height:1.6;color:var(--cloud);
+  border-left:3px solid var(--amber);
+}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1;min-height:0;}
+.cat-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px;display:flex;flex-direction:column;gap:8px;
+  border-top:3px solid var(--c);
+}
+.cat-card .ic{font-size:22px;}
+.cat-card h3{font-family:var(--font-display);font-size:14px;margin:0;color:var(--c);}
+.cat-card p{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0;}
+.cat-card ul{margin:0;padding-left:16px;font-size:11px;color:var(--cloud);line-height:1.6;}
+
+/* ---- PROSEDUR ---- */
+.steps{display:flex;flex-direction:column;gap:10px;max-width:920px;}
+.step{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:11px 16px;
+}
+.step .num{
+  font-family:var(--font-mono);font-weight:600;font-size:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--panel-lighter);
+  color:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step p{margin:0;font-size:12.8px;color:var(--cloud);line-height:1.5;padding-top:3px;}
+.step b{color:var(--teal);}
+
+/* ---- SIMULASI ---- */
+.sim-top{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.sim-cats{display:flex;gap:8px;}
+.cat-chip{
+  font-family:var(--font-body);font-weight:600;font-size:12px;
+  padding:8px 14px;border-radius:20px;cursor:pointer;
+  border:1.5px solid var(--c);color:var(--c);background:rgba(255,255,255,0.02);
+  transition:all .15s;
+}
+.cat-chip:hover{background:rgba(255,255,255,0.06);}
+.cat-chip.selected{background:var(--c);color:var(--ink);}
+.score-box{
+  font-family:var(--font-mono);font-size:12.5px;color:var(--muted);
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;
+}
+.score-box b{color:var(--amber);font-size:14px;}
+
+.network{position:relative;height:150px;flex-shrink:0;}
+.network svg{position:absolute;inset:0;width:100%;height:100%;}
+.hub{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  font-family:var(--font-display);font-weight:700;font-size:12.5px;
+  background:var(--panel-lighter);border:1px solid var(--line);
+  padding:7px 14px;border-radius:20px;color:var(--cloud);z-index:2;
+}
+.columns{display:flex;gap:12px;flex:1;min-height:0;}
+.col{
+  flex:1;background:var(--panel);border:1.5px dashed var(--line);border-radius:12px;
+  display:flex;flex-direction:column;gap:6px;padding:10px;overflow-y:auto;
+  transition:border-color .2s;
+}
+.col.hot{border-color:var(--c);background:rgba(255,255,255,0.03);}
+.col-title{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--c);text-align:center;}
+.col .placed-chip{
+  background:var(--c);color:var(--ink);font-size:10.5px;font-weight:600;
+  border-radius:7px;padding:6px 8px;line-height:1.35;
+}
+
+.pool{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;min-height:66px;align-content:flex-start;}
+.ex-chip{
+  background:var(--panel-light);border:1px solid var(--line);
+  border-radius:9px;padding:8px 12px;font-size:11.5px;cursor:pointer;
+  color:var(--cloud);transition:transform .12s, border-color .15s;
+}
+.ex-chip:hover{border-color:var(--amber);transform:translateY(-1px);}
+.ex-chip.shake{animation:shake .35s;border-color:var(--coral);}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  75%{transform:translateX(5px);}
+}
+.hint{font-size:11px;color:var(--muted);min-height:15px;}
+.hint.warn{color:var(--coral);}
+.hint.ok{color:var(--green);}
+
+/* ---- LKPD ---- */
+.lkpd-top{display:flex;gap:10px;}
+.lkpd-id{
+  font-family:var(--font-mono);font-size:11px;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--muted);
+}
+.lkpd-id b{color:var(--cloud);}
+.qa{display:flex;flex-direction:column;gap:4px;}
+.qa label{font-size:12.5px;color:var(--cloud);font-weight:600;}
+.qa label span{color:var(--teal);font-family:var(--font-mono);margin-right:6px;}
+.qa textarea{
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  color:var(--cloud);font-family:var(--font-body);font-size:12px;
+  padding:9px 12px;resize:none;outline:none;line-height:1.5;
+  transition:border-color .15s;
+}
+.qa textarea:focus{border-color:var(--amber);}
+
+/* ---- PENGEMBANG ---- */
+.dev-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:20px 24px;max-width:760px;
+}
+.dev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:12px;}
+.dev-item .k{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.dev-item .v{font-size:13px;color:var(--cloud);margin-top:2px;}
+.badge-row{display:flex;gap:8px;margin-top:14px;}
+.pill{font-family:var(--font-mono);font-size:10px;background:var(--panel-lighter);border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:var(--teal);}
+
+/* completion banner */
+.done-banner{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);
+  background:linear-gradient(135deg,var(--panel-lighter),var(--panel));
+  border:1px solid var(--amber);border-radius:16px;padding:22px 34px;
+  text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  z-index:10;opacity:0;pointer-events:none;transition:all .3s ease;
+}
+.done-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;}
+.done-banner h3{font-family:var(--font-display);color:var(--amber);margin:0 0 6px;font-size:18px;}
+.done-banner p{margin:0;color:var(--muted);font-size:12.5px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div id="stage">
+
+    <!-- HEADER -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="crest"><span>S1</span></div>
+        <div class="brand-text">
+          <div class="eyebrow">SMA Negeri 1 Sukasada · Sosiologi</div>
+          <h1>Lab Maya: <em>Ragam Gejala Sosial</em></h1>
+        </div>
+      </div>
+      <div class="identity">
+        <div class="id-field"><label>Nama Siswa</label><input id="nama" type="text" placeholder="Tulis namamu"></div>
+        <div class="id-field"><label>Kelas</label><input id="kelas" type="text" placeholder="X.1"></div>
+        <div class="id-field"><label>No. Absen</label><input id="absen" type="text" placeholder="00"></div>
+        <div class="fase-badge">FASE E</div>
+        <button class="icon-btn" id="muteBtn" title="Aktif/nonaktifkan suara">🔊</button>
+      </div>
+    </div>
+
+    <!-- TAB NAV -->
+    <div class="navrow">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="teori"><span class="dot"></span>Teori</button>
+        <button class="tab-btn" data-tab="prosedur"><span class="dot"></span>Prosedur</button>
+        <button class="tab-btn" data-tab="simulasi"><span class="dot"></span>Simulasi</button>
+        <button class="tab-btn" data-tab="lkpd"><span class="dot"></span>LKPD</button>
+        <button class="tab-btn" data-tab="pengembang"><span class="dot"></span>Pengembang</button>
+      </div>
+      <div class="toolbar">
+        <button class="tbtn reset" id="resetBtn">↺ Reset</button>
+        <button class="tbtn download" id="downloadBtn">⬇ Unduh Hasil</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- TEORI -->
+      <section class="panel active" id="panel-teori">
+        <h2 class="section-title">Memahami Gejala Sosial <span class="tag">TEORI</span></h2>
+        <div class="def-box">
+          <b>Gejala sosial</b> adalah segala peristiwa atau fenomena yang muncul di tengah kehidupan masyarakat sebagai akibat dari interaksi sosial antarindividu maupun antarkelompok. Sifatnya dinamis — dapat berdampak positif maupun negatif, dan selalu berubah mengikuti perkembangan zaman.
+        </div>
+        <p class="lead">Secara umum, gejala sosial dapat dikelompokkan ke dalam empat ragam berikut ini:</p>
+        <div class="grid4">
+          <div class="cat-card" style="--c:var(--amber)">
+            <div class="ic">💰</div>
+            <h3>Ekonomi</h3>
+            <p>Berkaitan dengan kegiatan produksi, distribusi, dan pemenuhan kebutuhan hidup masyarakat.</p>
+            <ul><li>Pengangguran</li><li>Kesenjangan sosial</li></ul>
+          </div>
+          <div class="cat-card" style="--c:var(--teal)">
+            <div class="ic">🎭</div>
+            <h3>Budaya</h3>
+            <p>Muncul dari perubahan nilai, norma, tradisi, dan gaya hidup dalam masyarakat.</p>
+            <ul><li>Pergeseran tradisi</li><li>Akulturasi & westernisasi</li></ul>
+          </div>
+          <div class="cat-card" style="--c:var(--green)">
+            <div class="ic">🌿</div>
+            <h3>Lingkungan Alam</h3>
+            <p>Berkaitan dengan interaksi manusia dengan lingkungan fisik di sekitarnya.</p>
+            <ul><li>Banjir & alih fungsi lahan</li><li>Kemacetan kota</li></ul>
+          </div>
+          <div class="cat-card" style="--c:var(--coral)">
+            <div class="ic">🧠</div>
+            <h3>Psikologis</h3>
+            <p>Berkaitan dengan tekanan sosial yang memengaruhi perilaku dan kejiwaan individu.</p>
+            <ul><li>Tawuran pelajar</li><li>Perundungan (bullying)</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROSEDUR -->
+      <section class="panel" id="panel-prosedur">
+        <h2 class="section-title">Langkah Penggunaan Lab <span class="tag">PROSEDUR</span></h2>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><p>Isi <b>Nama, Kelas, dan Nomor Absen</b> pada kolom identitas di pojok kanan atas layar.</p></div>
+          <div class="step"><div class="num">2</div><p>Buka tab <b>Teori</b> dan pelajari definisi serta empat ragam gejala sosial.</p></div>
+          <div class="step"><div class="num">3</div><p>Masuk ke tab <b>Simulasi</b>. Klik salah satu kategori, lalu klik kartu peristiwa yang sesuai untuk menyusun Jaring Gejala Sosial. Dengarkan efek suara sebagai umpan balik jawabanmu.</p></div>
+          <div class="step"><div class="num">4</div><p>Selesaikan seluruh kartu hingga skor simulasi mencapai maksimal.</p></div>
+          <div class="step"><div class="num">5</div><p>Kerjakan tab <b>LKPD</b> berdasarkan hasil simulasi dan pemahamanmu terhadap materi.</p></div>
+          <div class="step"><div class="num">6</div><p>Klik tombol <b>Unduh Hasil</b> untuk menyimpan pekerjaanmu, lalu kumpulkan pada guru. Gunakan tombol <b>Reset</b> jika ingin mengulang dari awal.</p></div>
+        </div>
+      </section>
+
+      <!-- SIMULASI -->
+      <section class="panel" id="panel-simulasi">
+        <div class="sim-top">
+          <h2 class="section-title">Jaring Gejala Sosial <span class="tag">SIMULASI</span></h2>
+          <div class="score-box">Skor: <b id="scoreText">0</b> / 8</div>
+        </div>
+        <p class="lead">Pilih kategori di bawah, lalu klik kartu peristiwa yang menurutmu sesuai kategori tersebut.</p>
+        <div class="sim-cats" id="catChips"></div>
+        <div class="hint" id="simHint">Belum ada kategori dipilih.</div>
+
+        <div class="network">
+          <div class="hub">🧵 Gejala Sosial</div>
+          <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+            <line id="line-ekonomi" x1="500" y1="30" x2="125" y2="185" stroke="#38427A" stroke-width="2"/>
+            <line id="line-budaya" x1="500" y1="30" x2="375" y2="185" stroke="#38427A" stroke-width="2"/>
+            <line id="line-lingkungan" x1="500" y1="30" x2="625" y2="185" stroke="#38427A" stroke-width="2"/>
+            <line id="line-psikologis" x1="500" y1="30" x2="875" y2="185" stroke="#38427A" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="columns" id="columns"></div>
+        <div class="pool" id="pool"></div>
+      </section>
+
+      <!-- LKPD -->
+      <section class="panel" id="panel-lkpd">
+        <h2 class="section-title">Lembar Kerja Peserta Didik <span class="tag">LKPD</span></h2>
+        <div class="lkpd-top">
+          <div class="lkpd-id">Nama: <b id="lkpdNama">–</b></div>
+          <div class="lkpd-id">Kelas: <b id="lkpdKelas">–</b></div>
+          <div class="lkpd-id">Absen: <b id="lkpdAbsen">–</b></div>
+          <div class="lkpd-id">Skor Simulasi: <b id="lkpdSkor">0/8</b></div>
+        </div>
+        <div class="qa">
+          <label><span>01</span>Jelaskan pengertian gejala sosial menurut pemahamanmu sendiri!</label>
+          <textarea rows="2" id="q1" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="qa">
+          <label><span>02</span>Sebutkan satu contoh gejala sosial ekonomi dan satu gejala sosial budaya yang kamu temui di lingkungan sekitarmu!</label>
+          <textarea rows="2" id="q2" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="qa">
+          <label><span>03</span>Apa dampak gejala sosial lingkungan alam (misalnya banjir akibat alih fungsi lahan) terhadap kehidupan masyarakat?</label>
+          <textarea rows="2" id="q3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="qa">
+          <label><span>04</span>Tuliskan kesimpulan yang kamu peroleh dari simulasi Jaring Gejala Sosial di atas!</label>
+          <textarea rows="2" id="q4" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+      </section>
+
+      <!-- PENGEMBANG -->
+      <section class="panel" id="panel-pengembang">
+        <h2 class="section-title">Tentang Lab Maya Ini <span class="tag">PENGEMBANG</span></h2>
+        <div class="dev-card">
+          <p class="lead">Lab maya ini dikembangkan sebagai media pembelajaran interaktif mata pelajaran Sosiologi untuk mendukung Capaian Pembelajaran Fase E.</p>
+          <div class="dev-grid">
+            <div class="dev-item"><div class="k">Satuan Pendidikan</div><div class="v">SMA Negeri 1 Sukasada</div></div>
+            <div class="dev-item"><div class="k">Mata Pelajaran</div><div class="v">Sosiologi</div></div>
+            <div class="dev-item"><div class="k">Materi</div><div class="v">Ragam Gejala Sosial</div></div>
+            <div class="dev-item"><div class="k">Jenjang / Fase</div><div class="v">SMA — Fase E (Kelas X)</div></div>
+            <div class="dev-item"><div class="k">Dikembangkan oleh</div><div class="v">Guru Mata Pelajaran Sosiologi</div></div>
+            <div class="dev-item"><div class="k">Tahun</div><div class="v">2026</div></div>
+          </div>
+          <div class="badge-row">
+            <div class="pill">HTML · CSS · JavaScript</div>
+            <div class="pill">Web Audio API</div>
+            <div class="pill">Kurikulum Merdeka</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="done-banner" id="doneBanner">
+      <h3>🎉 Simulasi Selesai!</h3>
+      <p>Semua peristiwa berhasil diklasifikasikan dengan benar. Lanjutkan ke tab LKPD.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ============ FIT STAGE TO SCREEN, NO SCROLLING ============ */
+const stage = document.getElementById('stage');
+function fitStage(){
+  const scale = Math.min(window.innerWidth/1280, window.innerHeight/720);
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+
+/* ============ AUDIO (Web Audio API, no external files) ============ */
+let audioCtx = null;
+let muted = false;
+function ctx(){ if(!audioCtx){ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } return audioCtx; }
+function tone(freq, duration, type='sine', gainVal=0.08, delay=0){
+  if(muted) return;
+  const c = ctx();
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.value = gainVal;
+  osc.connect(gain); gain.connect(c.destination);
+  const t0 = c.currentTime + delay;
+  gain.gain.setValueAtTime(gainVal, t0);
+  gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+  osc.start(t0); osc.stop(t0 + duration + 0.02);
+}
+const sfx = {
+  click:()=>tone(520,0.08,'triangle',0.07),
+  tab:()=>tone(380,0.09,'sine',0.06),
+  correct:()=>{tone(660,0.1,'triangle',0.09);tone(880,0.14,'triangle',0.08,0.09);},
+  wrong:()=>{tone(180,0.18,'sawtooth',0.08);},
+  reset:()=>{tone(300,0.12,'sine',0.07);tone(220,0.16,'sine',0.06,0.1);},
+  win:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,0.18,'triangle',0.08,i*0.11));}
+};
+document.getElementById('muteBtn').addEventListener('click', (e)=>{
+  muted = !muted;
+  e.target.textContent = muted ? '🔇' : '🔊';
+});
+
+/* ============ TABS ============ */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    sfx.tab();
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'lkpd') syncLkpd();
+  });
+});
+
+/* ============ IDENTITY SYNC ============ */
+function syncLkpd(){
+  document.getElementById('lkpdNama').textContent = document.getElementById('nama').value.trim() || '–';
+  document.getElementById('lkpdKelas').textContent = document.getElementById('kelas').value.trim() || '–';
+  document.getElementById('lkpdAbsen').textContent = document.getElementById('absen').value.trim() || '–';
+  document.getElementById('lkpdSkor').textContent = score + '/8';
+}
+
+/* ============ SIMULATION DATA ============ */
+const categories = [
+  {id:'ekonomi', label:'Ekonomi', color:'var(--amber)'},
+  {id:'budaya', label:'Budaya', color:'var(--teal)'},
+  {id:'lingkungan', label:'Lingkungan Alam', color:'var(--green)'},
+  {id:'psikologis', label:'Psikologis', color:'var(--coral)'},
+];
+let examples = [
+  {id:1, text:'Naiknya angka pengangguran di kota besar', cat:'ekonomi'},
+  {id:2, text:'Kesenjangan pendapatan antara desa dan kota', cat:'ekonomi'},
+  {id:3, text:'Tren gaya berpakaian ala budaya asing di kalangan remaja', cat:'budaya'},
+  {id:4, text:'Lunturnya tradisi gotong royong di lingkungan warga', cat:'budaya'},
+  {id:5, text:'Banjir akibat alih fungsi lahan resapan air', cat:'lingkungan'},
+  {id:6, text:'Kemacetan parah karena pertumbuhan kendaraan pribadi', cat:'lingkungan'},
+  {id:7, text:'Meningkatnya kasus tawuran antarpelajar', cat:'psikologis'},
+  {id:8, text:'Perundungan (bullying) di media sosial', cat:'psikologis'},
+];
+let selectedCat = null;
+let score = 0;
+let placed = {};
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function renderCatChips(){
+  const wrap = document.getElementById('catChips');
+  wrap.innerHTML = '';
+  categories.forEach(c=>{
+    const chip = document.createElement('button');
+    chip.className = 'cat-chip'+(selectedCat===c.id?' selected':'');
+    chip.style.setProperty('--c', c.color);
+    chip.textContent = c.label;
+    chip.addEventListener('click', ()=>{
+      sfx.click();
+      selectedCat = c.id;
+      renderCatChips();
+      updateHint();
+      highlightLine();
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+function highlightLine(){
+  categories.forEach(c=>{
+    const line = document.getElementById('line-'+c.id);
+    line.setAttribute('stroke', selectedCat===c.id ? getComputedColor(c.color) : '#38427A');
+    line.setAttribute('stroke-width', selectedCat===c.id ? '3.5' : '2');
+  });
+  document.querySelectorAll('.col').forEach(col=>{
+    col.classList.toggle('hot', col.dataset.cat === selectedCat);
+  });
+}
+function getComputedColor(varStr){
+  const name = varStr.replace('var(','').replace(')','');
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function updateHint(msg, cls){
+  const hint = document.getElementById('simHint');
+  if(msg){ hint.textContent = msg; hint.className = 'hint '+(cls||''); return; }
+  hint.className = 'hint';
+  hint.textContent = selectedCat ? 'Kategori dipilih: klik salah satu kartu peristiwa di bawah.' : 'Belum ada kategori dipilih.';
+}
+
+function renderColumns(){
+  const wrap = document.getElementById('columns');
+  wrap.innerHTML = '';
+  categories.forEach(c=>{
+    const col = document.createElement('div');
+    col.className = 'col';
+    col.dataset.cat = c.id;
+    col.style.setProperty('--c', c.color);
+    col.innerHTML = `<div class="col-title">${c.label}</div>`;
+    (placed[c.id]||[]).forEach(ex=>{
+      const chip = document.createElement('div');
+      chip.className = 'placed-chip';
+      chip.textContent = ex.text;
+      col.appendChild(chip);
+    });
+    wrap.appendChild(col);
+  });
+}
+
+function renderPool(){
+  const wrap = document.getElementById('pool');
+  wrap.innerHTML = '';
+  examples.forEach(ex=>{
+    const chip = document.createElement('div');
+    chip.className = 'ex-chip';
+    chip.textContent = ex.text;
+    chip.addEventListener('click', ()=>{
+      if(!selectedCat){
+        sfx.wrong();
+        chip.classList.add('shake');
+        updateHint('Pilih kategori terlebih dahulu!', 'warn');
+        setTimeout(()=>chip.classList.remove('shake'), 350);
+        return;
+      }
+      if(ex.cat === selectedCat){
+        sfx.correct();
+        placed[selectedCat] = placed[selectedCat]||[];
+        placed[selectedCat].push(ex);
+        examples = examples.filter(e=>e.id !== ex.id);
+        score++;
+        document.getElementById('scoreText').textContent = score;
+        updateHint('Benar! Peristiwa berhasil ditempatkan.', 'ok');
+        renderColumns();
+        renderPool();
+        if(examples.length === 0){
+          sfx.win();
+          document.getElementById('doneBanner').classList.add('show');
+        }
+      } else {
+        sfx.wrong();
+        chip.classList.add('shake');
+        updateHint('Belum tepat, coba kategori lain.', 'warn');
+        setTimeout(()=>chip.classList.remove('shake'), 350);
+      }
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+function initSimulation(){
+  examples = shuffle([
+    {id:1, text:'Naiknya angka pengangguran di kota besar', cat:'ekonomi'},
+    {id:2, text:'Kesenjangan pendapatan antara desa dan kota', cat:'ekonomi'},
+    {id:3, text:'Tren gaya berpakaian ala budaya asing di kalangan remaja', cat:'budaya'},
+    {id:4, text:'Lunturnya tradisi gotong royong di lingkungan warga', cat:'budaya'},
+    {id:5, text:'Banjir akibat alih fungsi lahan resapan air', cat:'lingkungan'},
+    {id:6, text:'Kemacetan parah karena pertumbuhan kendaraan pribadi', cat:'lingkungan'},
+    {id:7, text:'Meningkatnya kasus tawuran antarpelajar', cat:'psikologis'},
+    {id:8, text:'Perundungan (bullying) di media sosial', cat:'psikologis'},
+  ]);
+  placed = {}; score = 0; selectedCat = null;
+  document.getElementById('scoreText').textContent = 0;
+  document.getElementById('doneBanner').classList.remove('show');
+  renderCatChips(); renderColumns(); renderPool(); updateHint(); highlightLine();
+}
+initSimulation();
+
+/* ============ RESET ============ */
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  const ok = confirm('Reset akan mengulang simulasi dan mengosongkan jawaban LKPD. Lanjutkan?');
+  if(!ok) return;
+  sfx.reset();
+  initSimulation();
+  ['q1','q2','q3','q4'].forEach(id=>document.getElementById(id).value='');
+  syncLkpd();
+});
+
+/* ============ DOWNLOAD ============ */
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  sfx.click();
+  const nama = document.getElementById('nama').value.trim() || 'Tanpa Nama';
+  const kelas = document.getElementById('kelas').value.trim() || '-';
+  const absen = document.getElementById('absen').value.trim() || '-';
+  const q = id => document.getElementById(id).value.trim() || '(belum diisi)';
+  const tanggal = new Date().toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'});
+
+  const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+  <title>Hasil LKPD - ${nama}</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;color:#1a1a2e;line-height:1.6;padding:0 20px;}
+    h1{font-size:20px;border-bottom:3px solid #F2A93B;padding-bottom:10px;}
+    .meta{background:#f4f4fa;border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px;}
+    .meta b{display:inline-block;width:140px;}
+    .q{margin:18px 0;}
+    .q h3{font-size:14px;margin-bottom:4px;color:#2E3866;}
+    .q p{background:#fafafa;border-left:3px solid #4FB6A8;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;}
+    footer{margin-top:30px;font-size:11px;color:#888;text-align:center;}
+  </style></head><body>
+  <h1>Lembar Kerja Peserta Didik — Ragam Gejala Sosial</h1>
+  <div class="meta">
+    <div><b>Nama</b>: ${nama}</div>
+    <div><b>Kelas</b>: ${kelas}</div>
+    <div><b>No. Absen</b>: ${absen}</div>
+    <div><b>Sekolah</b>: SMA Negeri 1 Sukasada</div>
+    <div><b>Skor Simulasi</b>: ${score}/8</div>
+    <div><b>Tanggal</b>: ${tanggal}</div>
+  </div>
+  <div class="q"><h3>1. Pengertian gejala sosial</h3><p>${q('q1')}</p></div>
+  <div class="q"><h3>2. Contoh gejala sosial ekonomi & budaya di lingkungan sekitar</h3><p>${q('q2')}</p></div>
+  <div class="q"><h3>3. Dampak gejala sosial lingkungan alam</h3><p>${q('q3')}</p></div>
+  <div class="q"><h3>4. Kesimpulan dari simulasi Jaring Gejala Sosial</h3><p>${q('q4')}</p></div>
+  <footer>Dihasilkan otomatis oleh Lab Maya Ragam Gejala Sosial · SMA Negeri 1 Sukasada</footer>
+  </body></html>`;
+
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `LKPD_GejalaSosial_${nama.replace(/\s+/g,'_')}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+['nama','kelas','absen'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', syncLkpd);
+});
+syncLkpd();
+</script>
+</body>
+</html>
